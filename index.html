@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>ReliefMint — Image to printable relief</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 45 45' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23d54b27' stroke-width='7' d='M5 36 18 10M16 36 29 10M27 36 40 10'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/studio.css">
+  <script defer src="src/mesh.js"></script>
+  <script defer src="src/files.js"></script>
+  <script defer src="src/studies.js"></script>
+  <script defer src="src/render.js"></script>
+  <script defer src="src/studio.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <h1><svg width="38" height="36" viewBox="0 0 45 42" aria-hidden="true"><path stroke="#d94b28" stroke-width="7" d="M5 35 18 9M16 35 29 9M27 35 40 9"/></svg>ReliefMint</h1>
+      <div class="nav">
+        <button id="guide" data-cn="使用说明">Guide</button><button id="language">中文</button>
+        <button id="open"><svg viewBox="0 0 24 24"><path d="M3 9V5h7l2 3h9v11H3Z M8 14h8m-4-4v8"/></svg><span data-cn="打开图片">Open image</span></button>
+        <div class="exportBar">
+          <button id="stl" class="hot"><span data-cn="导出 STL">Export STL</span><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/></svg></button>
+          <button id="more" class="hot"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+        </div>
+      </div>
+      <input hidden type="file" id="input" accept=".png,.jpg,.jpeg,.webp,.pgm,.json">
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="left">
+      <section id="stage">
+        <div class="upper">
+          <h2 id="artName"></h2>
+          <div class="modes"><button id="home"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 4v7h7"/></svg></button>
+          <div class="pills"><button id="solid">3D</button><button id="flat">2D</button></div></div>
+        </div>
+        <canvas id="preview" tabindex="0"></canvas>
+        <div class="lower"><div id="dimensions"></div>
+          <div class="zoom"><button id="out">−</button><button id="sizeDisplay">100%</button><button id="in">+</button></div>
+        </div>
+        <div id="drop" data-cn="松开以打开图片或工程" hidden>Drop an image or a project here</div>
+      </section>
+      <div class="under">
+        <span id="metric"></span><span id="drag" data-cn="拖动旋转，或使用方向键">Drag or use arrow keys to orbit</span>
+      </div>
+      <section class="sampleBar">
+        <h2 data-cn="试试原创图案">Try an original</h2>
+        <div id="samples"></div>
+      </section>
+    </div>
+    <aside>
+      <div class="heading"><h2 data-cn="浮雕设置">Relief settings</h2>
+        <div class="history"><button id="undo"><svg viewBox="0 0 24 24"><path d="M3 9h11a6 6 0 0 1 0 12h-3M9 3 3 9l6 6"/></svg></button>
+        <button id="redo"><svg viewBox="0 0 24 24"><path d="M21 9H10a6 6 0 0 0 0 12h3m2-18 6 6-6 6"/></svg></button></div>
+      </div>
+      <div id="controls"></div>
+      <div class="quality"><h3 data-cn="网格精度">Mesh quality</h3><div id="qualities">
+        <button id="draft" data-cn="草稿">Draft</button><button id="standard" data-cn="标准">Standard</button><button id="fine" data-cn="精细">Fine</button>
+      </div></div>
+      <div id="checks">
+        <label><input type="checkbox" id="invert"><i></i><span data-cn="反转明暗">Invert tones</span></label>
+        <label><input type="checkbox" id="rim"><i></i><span data-cn="凸起边框">Raised rim</span></label>
+      </div>
+      <div class="material"><h3 data-cn="材质预览">Preview finish</h3><div id="swatches"></div></div>
+      <div class="actions">
+        <button id="save" data-cn="保存工程">Save project</button>
+        <button id="defaults" data-cn="重置参数">Reset settings</button>
+      </div>
+    </aside>
+  </main>
+  <footer class="wrap"><span>ReliefMint 1.0 · MIT</span><span data-cn="仅本地处理。工程包含灰度图，不自动保存。">Processed locally. Projects include grayscale data. No autosave.</span></footer>
+  <div hidden id="toast" role="status"></div>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="heading"><h2 id="helpTitle" data-cn="从图片制作浮雕">From image to relief</h2><button class="close">×</button></div>
+    <p data-cn="打开 PNG、JPEG、WebP、PGM 或已保存的 JSON 工程。文件不会上传。彩色图片以灰度处理，透明区铺白，最长边缩至 768 像素以内。长宽比限 1:4 到 4:1。">Open PNG, JPEG, WebP, PGM or a saved JSON project. Images stay local and are reduced to grayscale on white, at most 768 pixels on the long edge. Aspect ratio: 1:4 to 4:1.</p>
+    <p data-cn="亮部较高，暗部较低。「反转明暗」会调换两者。深度控制浮雕的起伏，底厚提供平整基底。平滑以网格间距为单位；伽马小于 1 时中间调升高。2D 预览显示加工后的高度图。">Bright areas rise; Invert tones reverses them. Depth sets the height range above a flat base. Smoothing is in grid steps; a gamma below 1 lifts midtones. 2D shows the processed height map.</p>
+    <p data-cn="拖动或用方向键旋转，按 + 和 − 缩放，按 0 重置视角。Ctrl / ⌘ + Z 撤销，按住 Shift 重做。材质、缩放和旋转只改变预览。">Drag or use arrows to orbit. Press + and − to zoom or 0 to reset the view. Ctrl / ⌘ + Z undoes an edit; add Shift to redo. Finish and camera settings do not affect the mesh.</p>
+    <p data-cn="STL、OBJ 本身不声明单位。请在切片软件中按毫米导入，核对宽、高、厚度和打印平台尺寸。实体体积不是耗材估算。请先试印小样。">STL and OBJ do not declare units. Import as millimetres into your slicer and check all dimensions and bed size. Solid volume is not a filament estimate. Make a small test first.</p>
+    <p data-cn="保存工程会写入缩小后的灰度图和参数，不保留原图颜色、文件名或历史记录。关闭页面前请自行保存。">Projects include the reduced grayscale source and settings, not original colors, filename or undo history. Save before closing.</p>
+  </dialog>
+  <dialog id="exports" aria-labelledby="exportTitle">
+    <div class="heading"><h2 id="exportTitle" data-cn="导出模型与图像">Export model &amp; images</h2><button class="close">×</button></div>
+    <p id="stats"></p>
+    <button id="saveSTL"><b>STL</b><span data-cn="封闭三角网格 · 二进制">Closed triangle mesh · binary</span><i>↓</i></button>
+    <button id="saveOBJ"><b>OBJ</b><span data-cn="带索引的顶点和面">Indexed vertices and faces</span><i>↓</i></button>
+    <button id="savePNG"><b>PNG</b><span data-cn="灰度高度图">Grayscale height map</span><i>↓</i></button>
+    <button id="savePhoto"><b>PNG</b><span data-cn="透明背景 · 3D 预览">Transparent 3D preview</span><i>↓</i></button>
+    <button id="saveJSON"><b>JSON</b><span data-cn="灰度图与设置 · 工程">Grayscale source &amp; settings</span><i>↓</i></button>
+    <p data-cn="请按毫米导入模型。材质仅供预览，实际打印前先核对尺寸。">Import as millimetres. Finish is for preview only. Check dimensions before printing.</p>
+  </dialog>
+</body>
+</html>

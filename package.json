@@ -1,0 +1,16 @@
+{
+  "name":"reliefmint",
+  "description":"Turn photographs and grayscale drawings into watertight rectangular reliefs, entirely offline.",
+  "version":"1.0.0",
+  "license":"MIT",
+  "main":"src/mesh.js",
+  "bin":{"reliefmint":"tools/convert.cjs"},
+  "scripts":{
+    "test":"node --test tests/mesh.test.cjs tests/formats.test.cjs tests/cli.test.cjs",
+    "test:browser":"node tests/browser.cjs",
+    "portable":"node tools/inline.cjs"
+  },
+  "engines":{"node":">=20"},
+  "files":["index.html","src","tools","tests","examples","docs","README.zh-CN.md"],
+  "keywords":["heightmap","stl","obj","relief","mesh","offline","3d-printing"]
+}

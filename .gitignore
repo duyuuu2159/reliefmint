@@ -1,0 +1,9 @@
+dist/
+.qa/
+node_modules/
+*.tgz
+reliefmint.html
+*.stl
+*.obj
+__pycache__/
+.DS_Store
