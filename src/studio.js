@@ -5,7 +5,10 @@
   const canvas=$('preview');
   const make=(tag,cls='',label='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=label;return e};
   const title=(e,text)=>{e.title=text;e.setAttribute('aria-label',text)};
-  let zh=navigator.language.startsWith('zh');
+  const linkedLocale = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  const linkedLanguage = ["zh", "zh-cn", "zh-hans"].includes(linkedLocale) ? "zh"
+    : linkedLocale === "en" ? "en" : null;
+  let zh=linkedLanguage ? linkedLanguage === 'zh' : navigator.language.startsWith('zh');
   const t=(a,b)=>zh?b:a;
   const captions=[...document.querySelectorAll('[data-cn]')].map(e=>[e,e.textContent,e.dataset.cn]);
   const controls={width:['Width','宽度','mm',1],base:['Base thickness','底厚','mm',.1],

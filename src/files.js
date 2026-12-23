@@ -50,16 +50,18 @@
     const num=()=>{const s=token();check(/^\d+$/.test(s),'pgm');return Number(s)};
     const kind=token();check(kind==='P2'||kind==='P5','pgm');
     const width=num(),height=num(),m=num();R.dimensions(width,height);
-    check(m>0 && m<=255,'pgm');
+    check(m>0 && m<=65535,'pgm');
+    const bytesPerSample=m>255?2:1;
     const data=new Uint8Array(width*height);
     if(kind==='P5'){
       check(ws(bytes[p]),'pgm');
-      if(bytes[p]===13 && bytes[p+1]===10 && bytes.length-p===data.length+2)p+=2;
+      const payloadBytes=data.length*bytesPerSample;
+      if(bytes[p]===13 && bytes[p+1]===10 && bytes.length-p===payloadBytes+2)p+=2;
       else p++;
-      check(bytes.length-p===data.length,'pgm');
+      check(bytes.length-p===payloadBytes,'pgm');
     }
     for(let i=0;i<data.length;i++){
-      const x=kind==='P5'?bytes[p++]:num();
+      const x=kind==='P5'?(bytesPerSample===1?bytes[p++]:bytes[p++]*256+bytes[p++]):num();
       check(x<=m,'pgm');data[i]=Math.round(x*255/m);
     }
     if(kind==='P2')skip();

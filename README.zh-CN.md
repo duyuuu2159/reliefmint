@@ -6,6 +6,8 @@
 
 ![鲸跃月夜：原创建模示例及中文版工作台](docs/desktop-zh.png)
 
+**指定启动语言。** 交给打印方之前，用中文检查底厚、浮雕高度和尺寸。链接不包含模型；真正交付的是 STL 或 OBJ。 在浏览器地址栏给文件名加 `?lang=zh-CN`（例如 `reliefmint.html?lang=zh-CN`）或 `?lang=en`。不带参数时沿用原来的选择方式，打开后仍可切换。
+
 ## 上手
 
 1. 解压仓库，双击 [index.html](index.html)。试试「鲸跃月夜」「山间松林」「交叠涟漪」三幅原创灰度图，或打开本地 PNG、JPEG、WebP、PGM、工程 JSON。也支持拖入。
@@ -25,7 +27,7 @@ node tools/convert.cjs panel.reliefmint.json 鲸跃.stl
 node tools/inline.cjs 便携版.html
 ```
 
-第四行需要先从网页导出工程。命令行读取 JSON 和单幅灰度 PGM（P2 文本或 P5 二进制，最大值为 1–255），其他格式先用浏览器导入。执行 `node tools/convert.cjs --help` 查看参数范围。
+第四行需要先从网页导出工程。命令行读取 JSON 和单幅灰度 PGM（P2 文本或 P5 二进制，最大值为 1–65,535；P5 的 16 位样本按大端读取），其他格式先用浏览器导入。执行 `node tools/convert.cjs --help` 查看参数范围。
 
 ```js
 const R = require('./src/mesh.js');

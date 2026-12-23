@@ -38,10 +38,24 @@ test('P5 CRLF after max value and reduced depth scale',()=>{
   const p=F.pgm(Buffer.concat([bytes('P5\r\n2 2\r\n5\r\n'),Buffer.from([0,1,2,5])]));
   a.deepEqual([...p.data],[0,51,102,255]);
 });
+test('16-bit PGM scales big-endian P5 and full-range P2 values',()=>{
+  const binary=F.pgm(Buffer.concat([bytes('P5\r\n2 2\r\n65535\r\n'),
+    Buffer.from([0,0,0x0a,0x23,0xff,0xff,0x80,0x00])]));
+  a.deepEqual([...binary.data],[0,10,255,128]);
+  const ascii=F.pgm(bytes('P2\n2 2\n4095\n0 2048 4095 1024'));
+  a.deepEqual([...ascii.data],[0,128,255,64]);
+});
+test('16-bit P5 rejects truncated payloads and samples above max value',()=>{
+  a.throws(()=>F.pgm(Buffer.concat([bytes('P5\n2 2\n256\n'),
+    Buffer.from([0,0,0,1,1,1,1])])),/pgm/);
+  a.throws(()=>F.pgm(Buffer.concat([bytes('P5\n2 2\n256\n'),
+    Buffer.from([1,1,0,0,0,0,0,0])])),/pgm/);
+});
 test('malformed PGM magic, payload, numeric tokens and depth fail closed',()=>{
-  for(const text of ['','P4 2 2 1 0 0 1 1','P2 2 2 0 1 1 1 1','P2 2 2 256 1 2 3 4',
+  for(const text of ['','P4 2 2 1 0 0 1 1','P2 2 2 0 1 1 1 1','P2 2 2 256 257 0 0 0',
     'P2 2 2 3 0 0 0 4','P2 2 2 8 1 2 3','P5 2 2 255\nabcde','P5 2 2 255\nabc',
-    'P2 2 2 8 1 2 3 4 5','P2 2 2 9 -3 0 0 0','P2 2 2 9 7 4 5.5 1'])a.throws(()=>F.pgm(bytes(text)));
+    'P2 2 2 65536 1 2 3 4','P2 2 2 8 1 2 3 4 5','P2 2 2 9 -3 0 0 0',
+    'P2 2 2 9 7 4 5.5 1'])a.throws(()=>F.pgm(bytes(text)));
 });
 test('STL has a fixed 80-byte header and a complete 50-byte record per face',()=>{
   const m=R.mesh(image,options),binary=Buffer.from(R.stl(m));

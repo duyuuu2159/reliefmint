@@ -6,6 +6,8 @@ Make a low-relief plaque from a photograph or drawing and export a **closed, fla
 
 ![A chalk whale in front of the moon, made from the included Moonfall study](docs/desktop-en.png)
 
+**Language links.** Open `reliefmint.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Try it
 
 1. Extract the repository and open [index.html](index.html). Switch between Moonfall, Highland and Interference or drop in a local PNG, JPEG, WebP, PGM or ReliefMint JSON file.
@@ -27,7 +29,7 @@ node tools/convert.cjs panel.reliefmint.json plate.stl
 node tools/inline.cjs portable.html
 ```
 
-The fourth command expects a project exported by the browser. PGM inputs may be ASCII P2 or binary P5, one image with maximum value 1–255. Read PGM and JSON in the CLI; convert other image types in the browser. Run `node tools/convert.cjs --help` for ranges. The executable in a local npm install is called `reliefmint`.
+The fourth command expects a project exported by the browser. PGM inputs may be ASCII P2 or binary P5, one image with maximum value 1–65,535; 16-bit P5 samples are big-endian. Read PGM and JSON in the CLI; convert other image types in the browser. Run `node tools/convert.cjs --help` for ranges. The executable in a local npm install is called `reliefmint`.
 
 ```js
 const R = require('./src/mesh.js');
