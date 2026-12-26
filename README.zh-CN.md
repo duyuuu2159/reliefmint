@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/reliefmint/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # ReliefMint · 图片转浮雕
 
 [English](README.md) · MIT · 离线使用 · 零运行依赖

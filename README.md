@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/reliefmint). This repository preserves the original versions and history.
+
 # ReliefMint
 
 [简体中文](README.zh-CN.md) · MIT · Offline · No runtime dependencies
